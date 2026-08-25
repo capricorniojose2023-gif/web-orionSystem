@@ -1,0 +1,176 @@
+<template>
+  <div class="register-page">
+
+    <div class="register-card">
+
+      <!-- LOGO -->
+      <div class="logo-container">
+        <img
+          src="../assets/images/imagenOrion.jpg"
+          alt="ORION SYSTEM CORPORATION"
+          class="orion-logo"
+        />
+      </div>
+
+      <!-- TITULO -->
+      <h1>ORION SYSTEM CORP</h1>
+      <p class="subtitle">Crear una nueva cuenta</p>
+
+      <!-- FORMULARIO -->
+      <form @submit.prevent="registrarse">
+
+        <!-- NOMBRE -->
+        <div class="form-group">
+          <label for="nombre">NOMBRE COMPLETO</label>
+
+          <div class="input-container">
+            <span class="input-icon">♙</span>
+
+            <input
+              id="nombre"
+              v-model="nombre"
+              type="text"
+              placeholder="Nombre"
+              autocomplete="name"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- CORREO -->
+        <div class="form-group">
+          <label for="email">CORREO ELECTRÓNICO</label>
+
+          <div class="input-container">
+            <span class="input-icon">✉</span>
+
+            <input
+              id="email"
+              v-model="email"
+              type="email"
+              placeholder="engineer@orion.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="form-group">
+          <label for="password">CONTRASEÑA</label>
+
+          <div class="input-container">
+            <span class="input-icon">♙</span>
+
+            <input
+              id="password"
+              v-model="password"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+        <div class="form-group">
+          <label for="confirmPassword">CONFIRMAR CONTRASEÑA</label>
+
+          <div class="input-container">
+            <span class="input-icon">♙</span>
+
+            <input
+              id="confirmPassword"
+              v-model="confirmPassword"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- TERMINOS -->
+        <div class="terms">
+          <input
+            id="terms"
+            v-model="aceptaTerminos"
+            type="checkbox"
+            required
+          />
+
+          <label for="terms">
+            Acepto los términos y condiciones.
+          </label>
+        </div>
+
+        <!-- BOTON REGISTRARSE -->
+        <button
+          class="register-button"
+          type="submit"
+        >
+          REGISTRARSE
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <!-- SEPARADOR -->
+      <div class="separator">
+        <span></span>
+        <p>OR</p>
+        <span></span>
+      </div>
+
+      <!-- GOOGLE -->
+      <button
+        class="google-button"
+        type="button"
+      >
+        <span class="google-icon">G</span>
+        <span>CONTINUAR CON GOOGLE</span>
+      </button>
+
+      <!-- LOGIN -->
+      <div class="register-footer">
+
+        <span>¿Ya tienes una cuenta?</span>
+
+        <router-link to="/login" class="login-link">
+          INICIAR SESIÓN
+        </router-link>
+      </div>
+
+    </div>
+
+  </div>
+</template>
+
+<script setup>
+
+import { ref } from 'vue'
+import '../styles/registro.css'
+
+const nombre = ref('')
+const email = ref('')
+const password = ref('')
+const confirmPassword = ref('')
+const aceptaTerminos = ref(false)
+
+const registrarse = () => {
+
+  if (password.value !== confirmPassword.value) {
+    alert('Las contraseñas no coinciden')
+    return
+  }
+
+  console.log('Registrando usuario:', {
+    nombre: nombre.value,
+    email: email.value,
+    password: password.value
+  })
+
+}
+
+</script>

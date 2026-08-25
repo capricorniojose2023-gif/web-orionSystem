@@ -1,0 +1,235 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+
+  background-color: #f8fafc;
+
+  background-image:
+    linear-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+
+  background-size: 32px 32px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 365px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+
+  padding: 28px 26px 24px;
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.orion-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+.login-card h1 {
+  margin: 0;
+
+  text-align: center;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  color: #020617;
+}
+
+.subtitle {
+  margin: 10px 0 27px;
+
+  text-align: center;
+
+  font-size: 11px;
+
+  color: #64748b;
+}
+
+.google-button {
+  width: 100%;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 2px;
+
+  color: #1e293b;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.google-button:hover {
+  background: #f8fafc;
+}
+
+.google-icon {
+  font-size: 17px;
+  font-weight: 700;
+  color: #4285f4;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 22px 0;
+}
+
+.separator span {
+  flex: 1;
+
+  height: 1px;
+
+  background: #e2e8f0;
+}
+
+.separator p {
+  margin: 0;
+
+  font-size: 10px;
+
+  color: #64748b;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  height: 32px;
+
+  padding: 0 10px;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 2px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #1e293b;
+
+  font-size: 11px;
+}
+
+.form-group input:focus {
+  border-color: #6366f1;
+}
+
+.login-button {
+  width: 100%;
+  height: 33px;
+
+  border: none;
+  border-radius: 2px;
+
+  background: #5b3fd3;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #4f35bd;
+}
+
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 20px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+.login-footer a {
+  font-size: 9px;
+
+  color: #475569;
+}
+
+.register-link {
+  color: #5b3fd3 !important;
+
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+}
+
+.register-link span {
+  margin-left: 5px;
+
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 20px 15px;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .login-footer {
+    flex-direction: column;
+    gap: 14px;
+  }
+}

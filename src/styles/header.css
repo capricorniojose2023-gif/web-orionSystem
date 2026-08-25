@@ -1,0 +1,300 @@
+/* =================================
+   HEADER
+================================= */
+
+.site-header {
+  width: 100%;
+  height: 70px;
+
+  background: #343b46;
+
+  border-bottom: 1px solid #4b5563;
+
+  position: relative;
+  z-index: 100;
+}
+
+
+/* CONTENEDOR */
+
+.header-container {
+  width: min(1400px, 94%);
+
+  height: 100%;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+
+/* =================================
+   BRAND
+================================= */
+
+.brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+
+  object-fit: contain;
+
+  border-radius: 3px;
+
+  background: rgba(255, 255, 255, 0);
+}
+
+.brand-name {
+  color: #f5f5f5;
+
+  font-size: 27px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* =================================
+   MENU
+================================= */
+
+.main-nav {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 34px;
+
+  margin-left: auto;
+}
+
+.main-nav a {
+  position: relative;
+
+  color: #c4c8cf;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: #ffffff;
+}
+
+
+/* PAGINA ACTIVA */
+
+.main-nav a.router-link-active {
+  color: #ffffff;
+}
+
+.main-nav a.router-link-active::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: -9px;
+
+  height: 2px;
+
+  background: #6743d8;
+}
+
+
+/* =================================
+   ACTIONS
+================================= */
+
+.header-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+/* ICONOS */
+
+.header-icon,
+.user-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 32px;
+
+  color: #c4c8cf;
+
+  text-decoration: none;
+
+  font-size: 19px;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.header-icon:hover,
+.user-icon:hover {
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+
+/* =================================
+   LOGIN
+================================= */
+
+.login-button {
+  min-width: 65px;
+
+  padding: 1px 10px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: #6041d8;
+
+  color: #ffffff;
+
+  border-radius: 3px;
+
+  text-decoration: none;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.login-button:hover {
+  background: #5033c5;
+
+  transform: translateY(-1px);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.site-footer {
+  background: #252b33;
+
+  color: #9ca3af;
+
+  padding: 25px 0;
+
+  text-align: center;
+}
+
+.footer-container {
+  width: min(1200px, 92%);
+
+  margin: 0 auto;
+}
+
+.site-footer p {
+  margin: 0;
+
+  font-size: 11px;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 950px) {
+
+  .brand-name {
+    font-size: 21px;
+  }
+
+  .main-nav {
+    gap: 18px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+  }
+
+}
+
+
+@media (max-width: 750px) {
+
+  .site-header {
+    height: auto;
+
+    padding: 15px 0;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+  }
+
+  .brand {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .main-nav {
+    margin-left: 0;
+
+    order: 3;
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 5px;
+  }
+
+}

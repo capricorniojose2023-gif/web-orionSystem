@@ -1,0 +1,353 @@
+.services-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f8fa;
+  color: #17202b;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.services-layout {
+  display: flex;
+  min-height: 620px;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.services-sidebar {
+  width: 230px;
+  background: #112235;
+  padding: 22px 10px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  color: #8b6cff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+.sidebar-subtitle {
+  color: white;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 4px 10px 22px;
+}
+
+.category-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 12px;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 12px;
+
+  border-left: 3px solid transparent;
+
+  transition: 0.2s ease;
+}
+
+.category-item:hover {
+  background: #1c3048;
+}
+
+.category-item.active {
+  background: #1d3048;
+  border-left-color: #7650e8;
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp-button {
+  margin-top: auto;
+
+  padding: 10px;
+
+  border: 1px solid #46576b;
+
+  color: white;
+
+  text-decoration: none;
+
+  text-align: center;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  transition: 0.2s ease;
+}
+
+.whatsapp-button:hover {
+  background: #7650e8;
+  border-color: #7650e8;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.services-main {
+  flex: 1;
+
+  padding: 40px 7%;
+
+  background: #ffffff;
+}
+
+.services-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #7650e8;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================
+   MAINTENANCE CARD
+========================= */
+
+.maintenance-card {
+  width: min(800px, 100%);
+
+  margin: 0 auto;
+
+  background: #112235;
+
+  border-radius: 4px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+
+/* =========================
+   IMAGEN
+========================= */
+
+.maintenance-image {
+  width: 100%;
+  height: 300px;
+
+  background: #e5e7eb;
+
+  overflow: hidden;
+}
+
+.maintenance-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.maintenance-content {
+  padding: 32px;
+}
+
+.service-label {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  margin-bottom: 20px;
+}
+
+.maintenance-content p {
+  max-width: 680px;
+
+  color: #d8dee8;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+.maintenance-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 20px;
+
+  background: #6041d8;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  transition: 0.2s ease;
+}
+
+.maintenance-button:hover {
+  background: #4c32bd;
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.services-footer {
+  min-height: 120px;
+
+  padding: 28px 25px;
+
+  background: #061525;
+
+  color: white;
+
+  position: relative;
+}
+
+.footer-brand {
+  color: #7650e8;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  position: absolute;
+
+  top: 30px;
+  right: 25px;
+
+  display: flex;
+
+  gap: 30px;
+}
+
+.footer-links a {
+  color: white;
+
+  font-size: 10px;
+
+  text-decoration: underline;
+}
+
+.footer-copy {
+  color: #c4ccd6;
+
+  font-size: 8px;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+  .services-layout {
+    flex-direction: column;
+  }
+
+  .services-sidebar {
+    width: 100%;
+  }
+
+  .category-menu {
+    flex-direction: row;
+  }
+
+  .whatsapp-button {
+    margin-top: 20px;
+  }
+
+  .services-main {
+    padding: 30px 5%;
+  }
+
+  .footer-links {
+    position: static;
+
+    margin-top: 20px;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .category-menu {
+    flex-direction: column;
+  }
+
+  .maintenance-image {
+    height: 220px;
+  }
+
+  .maintenance-content {
+    padding: 22px;
+  }
+
+  .maintenance-button {
+    width: 100%;
+  }
+
+}

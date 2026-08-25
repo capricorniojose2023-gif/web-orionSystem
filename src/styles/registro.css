@@ -1,0 +1,269 @@
+.register-page {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #f5f6f8;
+
+  padding: 20px;
+}
+
+.register-card {
+  width: 224px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+
+  padding: 16px;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+/* LOGO */
+
+.logo-container {
+  width: 50px;
+  height: 50px;
+
+  margin: 0 auto 7px;
+
+  border: 1px solid #eeeeee;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orion-logo {
+  width: 38px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* TITULO */
+
+.register-card h1 {
+  text-align: center;
+
+  color: #5136d5;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  margin: 0 0 2px;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #777;
+
+  font-size: 7px;
+
+  margin: 0 0 15px;
+}
+
+/* FORMULARIO */
+
+.form-group {
+  margin-bottom: 8px;
+}
+
+.form-group label {
+  display: block;
+
+  font-size: 6px;
+  color: #333;
+
+  margin-bottom: 3px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* INPUT */
+
+.input-container {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+
+  left: -2px;
+  top: 48%;
+
+  transform: translateY(-50%);
+
+  color: #777;
+
+  font-size: 9px;
+
+  z-index: 1;
+}
+
+.input-container input {
+  width: 100%;
+  height: 20px;
+
+  border: 1px solid #bdb9c5;
+
+  padding: 0 7px 0 20px;
+
+  outline: none;
+
+  font-size: 7px;
+
+  color: #555;
+
+  background: #fff;
+}
+
+.input-container input:focus {
+  border-color: #5b3fd3;
+}
+
+/* TERMINOS */
+
+.terms {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  margin: 9px 0 11px;
+}
+
+.terms input {
+  width: 9px;
+  height: 9px;
+
+  margin: 0;
+}
+
+.terms label {
+  font-size: 6px;
+
+  color: #777;
+
+  cursor: pointer;
+}
+
+/* BOTON REGISTRO */
+
+.register-button {
+  width: 100%;
+  height: 19px;
+
+  border: none;
+
+  background: #5b3fd3;
+
+  color: white;
+
+  font-size: 7px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.register-button:hover {
+  background: #4930b8;
+}
+
+.register-button span {
+  margin-left: 4px;
+}
+
+/* SEPARADOR */
+
+.separator {
+  display: flex;
+  align-items: center;
+
+  margin: 11px 0;
+
+  color: #999;
+
+  font-size: 6px;
+}
+
+.separator span {
+  flex: 1;
+
+  height: 1px;
+
+  background: #e0e0e0;
+}
+
+.separator p {
+  margin: 0 8px;
+}
+
+/* GOOGLE */
+
+.google-button {
+  width: 100%;
+  height: 19px;
+
+  border: 1px solid #9da3ad;
+
+  background: white;
+
+  color: #555;
+
+  font-size: 6px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+.google-button:hover {
+  background: #f7f7f7;
+}
+
+.google-icon {
+  color: #4285f4;
+
+  font-size: 9px;
+
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+.register-footer {
+  text-align: center;
+
+  margin-top: 15px;
+
+  font-size: 6px;
+
+  color: #777;
+}
+
+.register-footer a {
+  color: #5136d5;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+  margin-left: 2px;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}

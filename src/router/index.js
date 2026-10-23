@@ -1,6 +1,8 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
 import Appointment from '../views/Appointment.vue'
 import ProductDetail from '../views/ProductDetail.vue'
+
 
 const routes = [
   {
@@ -60,3 +62,4 @@ const router = createRouter({
 })
 
 export default router
+

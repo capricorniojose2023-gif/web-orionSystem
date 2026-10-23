@@ -1,6 +1,5 @@
 <template>
   <div class="register-page">
-
     <div class="register-card">
 
       <!-- LOGO -->
@@ -22,10 +21,8 @@
         <!-- NOMBRE -->
         <div class="form-group">
           <label for="nombre">NOMBRE COMPLETO</label>
-
           <div class="input-container">
             <span class="input-icon">♙</span>
-
             <input
               id="nombre"
               v-model="nombre"
@@ -40,10 +37,8 @@
         <!-- CORREO -->
         <div class="form-group">
           <label for="email">CORREO ELECTRÓNICO</label>
-
           <div class="input-container">
             <span class="input-icon">✉</span>
-
             <input
               id="email"
               v-model="email"
@@ -58,10 +53,8 @@
         <!-- CONTRASEÑA -->
         <div class="form-group">
           <label for="password">CONTRASEÑA</label>
-
           <div class="input-container">
             <span class="input-icon">♙</span>
-
             <input
               id="password"
               v-model="password"
@@ -76,10 +69,8 @@
         <!-- CONFIRMAR CONTRASEÑA -->
         <div class="form-group">
           <label for="confirmPassword">CONFIRMAR CONTRASEÑA</label>
-
           <div class="input-container">
             <span class="input-icon">♙</span>
-
             <input
               id="confirmPassword"
               v-model="confirmPassword"
@@ -99,7 +90,6 @@
             type="checkbox"
             required
           />
-
           <label for="terms">
             Acepto los términos y condiciones.
           </label>
@@ -134,23 +124,22 @@
 
       <!-- LOGIN -->
       <div class="register-footer">
-
         <span>¿Ya tienes una cuenta?</span>
-
         <router-link to="/login" class="login-link">
           INICIAR SESIÓN
         </router-link>
       </div>
 
     </div>
-
   </div>
 </template>
 
 <script setup>
-
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import '../styles/registro.css'
+
+const router = useRouter()
 
 const nombre = ref('')
 const email = ref('')
@@ -158,19 +147,37 @@ const password = ref('')
 const confirmPassword = ref('')
 const aceptaTerminos = ref(false)
 
-const registrarse = () => {
-
+const registrarse = async () => {
   if (password.value !== confirmPassword.value) {
     alert('Las contraseñas no coinciden')
     return
   }
 
-  console.log('Registrando usuario:', {
+  try {
+    const response = await fetch('http://localhost:3000/api/auth/register', {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
     nombre: nombre.value,
     email: email.value,
-    password: password.value
+    password: password.value,
+    acepta_terminos: aceptaTerminos.value
   })
+})
 
+    const data = await response.json()
+
+    if (response.ok) {
+      alert('¡Registro exitoso! Por favor, inicia sesión.')
+      router.push('/login')
+    } else {
+      alert('Error al registrarse: ' + (data.message || 'Verifica los datos.'))
+    }
+  } catch (error) {
+    console.error('Error de conexión:', error)
+    alert('No se pudo conectar con el servidor backend.')
+  }
 }
-
 </script>

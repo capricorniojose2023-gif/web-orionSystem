@@ -7,14 +7,9 @@
       <div class="header-container">
 
         <!-- TITULO -->
-        
-
           <span class="brand-name">
             ORION SYSTEM CORPORATION
           </span>
-
-  
-
 
         <!-- MENU -->
         <nav class="main-nav">
@@ -98,5 +93,6 @@
 
   </div>
 </template>
+
 
 <style src="./styles/header.css"></style>

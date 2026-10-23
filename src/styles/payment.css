@@ -40,8 +40,8 @@
   max-width: 1350px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1fr 330px;
-  gap: 20px;
+  grid-template-columns: 1fr 350px;
+  gap: 25px;
   align-items: start;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .checkout-card h3 {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 1px;
   color: #7045e8;
   margin: 22px 0 10px;
@@ -129,12 +129,12 @@
 }
 
 .option-content strong {
-  font-size: 11px;
+  font-size: 12px;
   color: #343746;
 }
 
 .option-content span {
-  font-size: 9px;
+  font-size: 10px;
   color: #888;
 }
 
@@ -168,7 +168,7 @@
 .payment-form label,
 .yape-form label {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #5e6370;
   margin: 12px 0 5px;
 }
@@ -181,7 +181,7 @@
   border: 1px solid #bfc3cc;
   border-radius: 4px;
   padding: 10px;
-  font-size: 11px;
+  font-size: 12px;
   outline: none;
   background: white;
 }
@@ -211,7 +211,7 @@
 }
 
 .pickup-message p {
-  font-size: 10px;
+  font-size: 11px;
   color: #777;
   margin-bottom: 0;
 }
@@ -224,7 +224,7 @@
 .payment-title p {
   margin: -12px 0 18px;
   color: #888;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .payment-options {
@@ -264,12 +264,12 @@
 .payment-option strong {
   display: flex;
   flex-direction: column;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .payment-option small {
   margin-top: 5px;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: normal;
   color: #888;
 }
@@ -316,7 +316,7 @@
 }
 
 .yape-form p {
-  font-size: 10px;
+  font-size: 11px;
   color: #d1d2d7;
 }
 
@@ -332,7 +332,7 @@
 }
 
 .payment-number span {
-  font-size: 8px;
+  font-size: 9px;
   color: #aaa;
 }
 
@@ -343,8 +343,7 @@
 
 
 /* =========================================
-   RESUMEN DEL PEDIDO
-   PANEL DERECHO - ESTILO CLARO
+   RESUMEN DEL PEDIDO (PANEL DERECHO)
 ========================================= */
 
 .order-summary {
@@ -358,11 +357,6 @@
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
-
-/* =========================================
-   TÍTULO DEL RESUMEN
-========================================= */
-
 .order-summary h2 {
   margin: 0 0 20px;
   color: #7045e8;
@@ -373,7 +367,7 @@
 
 
 /* =========================================
-   PRODUCTO
+   PRODUCTO EN RESUMEN
 ========================================= */
 
 .product-preview {
@@ -381,6 +375,7 @@
   gap: 12px;
   padding-bottom: 18px;
   border-bottom: 1px solid #e4e5e9;
+  margin-bottom: 15px;
 }
 
 .product-image {
@@ -404,35 +399,31 @@
 .product-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .product-info strong {
-  font-size: 11px;
+  font-size: 12px;
   color: #171923;
 }
 
-.product-info span {
-  font-size: 8px;
-  color: #777;
-}
-
+.product-info span,
 .product-info small {
-  font-size: 8px;
+  font-size: 10px;
   color: #777;
 }
 
 
 /* =========================================
-   LÍNEAS DEL RESUMEN
+   LÍNEAS DEL RESUMEN (Subtotal, Comisión, etc.)
 ========================================= */
 
 .summary-line {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 16px;
-  font-size: 10px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 12px;
 }
 
 .summary-line span {
@@ -441,13 +432,13 @@
 
 .summary-line strong {
   text-align: right;
-  font-size: 10px;
+  font-size: 12px;
   color: #343746;
 }
 
 
 /* =========================================
-   TOTAL
+   TOTAL (Con separación correcta)
 ========================================= */
 
 .summary-total {
@@ -455,19 +446,20 @@
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid #dedfe5;
-  margin-top: 20px;
-  padding-top: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
 }
 
 .summary-total span {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #171923;
 }
 
 .summary-total strong {
-  font-size: 25px;
+  font-size: 22px;
   color: #7045e8;
+  margin-left: 10px; /* Espacio extra para que no se pegue a la palabra Total */
 }
 
 
@@ -483,7 +475,7 @@
   border-radius: 4px;
   background: #6844df;
   color: white;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
@@ -502,7 +494,7 @@
   text-align: center;
   margin-top: 15px;
   color: #777;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 
@@ -511,41 +503,26 @@
 ========================================= */
 
 @media (max-width: 900px) {
-
   .checkout-container {
     grid-template-columns: 1fr;
   }
-
   .order-summary {
     position: static;
   }
 }
 
-
 @media (max-width: 600px) {
-
   .checkout-page {
     padding: 20px 12px 50px;
   }
-
   .shipping-options,
   .payment-options {
     grid-template-columns: 1fr;
   }
-
   .form-row {
     grid-template-columns: 1fr;
   }
-
   .checkout-header h1 {
     font-size: 26px;
-  }
-
-  .order-summary {
-    padding: 20px;
-  }
-
-  .summary-total strong {
-    font-size: 22px;
   }
 }

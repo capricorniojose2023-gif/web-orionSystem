@@ -1,500 +1,374 @@
 /* =========================
    APPOINTMENT PAGE
 ========================= */
-
 .appointment-page {
-
   min-height: 100vh;
-
-  background: #ffffff;
-
-  color: #171923;
-
+  background: #f8fafc;
+  color: #1e293b;
   display: flex;
-
   flex-direction: column;
-
 }
-
 
 /* =========================
    CONTENEDOR
 ========================= */
-
 .appointment-container {
-
-  width: min(1200px, 94%);
-
+  width: min(1280px, 92%);
   margin: 0 auto;
-
-  padding: 35px 0 30px;
-
+  padding: 40px 0 50px;
   flex: 1;
-
 }
-
 
 /* =========================
    HEADER
 ========================= */
+.appointment-header {
+  margin-bottom: 25px;
+}
 
 .appointment-header h1 {
-
   margin: 0;
-
-  color: #6041d8;
-
-  font-size: 32px;
-
+  color: #4f46e5;
+  font-size: 28px;
   font-weight: 800;
-
+  letter-spacing: -0.5px;
 }
-
 
 .appointment-header p {
-
   margin-top: 8px;
-
-  color: #5f6672;
-
-  font-size: 12px;
-
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-
 /* =========================
-   GRID
+   GRID PRINCIPAL
 ========================= */
-
 .appointment-grid {
-
   display: grid;
-
-  grid-template-columns: 1.45fr 1fr;
-
-  gap: 18px;
-
-  margin-top: 30px;
-
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
 }
-
 
 /* =========================
-   IZQUIERDA
+   IZQUIERDA (Calendario y Horarios)
 ========================= */
-
 .appointment-left {
-
   display: flex;
-
   flex-direction: column;
-
-  gap: 14px;
-
+  gap: 20px;
 }
-
 
 .appointment-box {
-
-  padding: 18px;
-
-  border: 1px solid #e5e7eb;
-
-  background: #f9fafc;
-
-  border-radius: 3px;
-
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
-
 
 .appointment-box h2,
 .service-details h2 {
-
-  margin: 0 0 18px;
-
+  margin: 0 0 20px;
   font-size: 15px;
-
-  color: #171923;
-
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-
 
 /* =========================
-   CALENDARIO
+   CALENDARIO MODERNO Y RESPONSIVO
 ========================= */
+.calendar-header {
+  display: flex;
+  flex-direction: column; /* Se pone en columna en móviles para evitar que choque */
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+@media (min-width: 600px) {
+  .calendar-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.calendar-header h2 {
+  margin: 0 !important;
+  font-size: 14px;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (min-width: 600px) {
+  .month-selector {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+.month-btn {
+  background: #f1f5f9;
+  color: #4f46e5;
+  border: 1px solid #e2e8f0;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.month-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .calendar {
-
   display: grid;
-
   grid-template-columns: repeat(7, 1fr);
-
   gap: 4px;
-
+  width: 100%;
 }
-
 
 .calendar-weekday {
-
   text-align: center;
-
-  font-size: 8px;
-
-  color: #687080;
-
+  font-size: 9px; /* Reducido ligeramente para que quepa en móviles */
+  color: #64748b;
   padding-bottom: 8px;
-
   font-weight: 700;
-
 }
-
 
 .calendar-day {
-
-  height: 34px;
-
+  height: 35px; /* Ligeramente más compacto para celular */
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  font-size: 11px;
-
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-
-  border: 1px solid transparent;
-
-  transition: 0.2s ease;
-
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: all 0.2s ease;
 }
-
-
-.calendar-day:hover {
-
-  border-color: #6041d8;
-
-  color: #6041d8;
-
-}
-
-
-.calendar-day.selected {
-
-  background: #f1edff;
-
-  border-color: #6041d8;
-
-  color: #6041d8;
-
-  font-weight: 700;
-
-}
-
 
 /* =========================
    HORARIOS
 ========================= */
-
 .time-grid {
-
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
-  gap: 10px;
-
+  gap: 12px;
 }
-
 
 .time-grid button {
-
-  height: 38px;
-
+  height: 42px;
   background: #ffffff;
-
-  border: 1px solid #dfe2e8;
-
-  color: #3d4655;
-
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 6px;
   cursor: pointer;
-
-  transition: 0.2s ease;
-
-  font-size: 11px;
-
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-weight: 500;
 }
-
 
 .time-grid button:hover {
-
-  border-color: #6041d8;
-
-  color: #6041d8;
-
+  border-color: #4f46e5;
+  color: #4f46e5;
+  background: #eef2ff;
 }
-
 
 .time-grid button.selected {
-
-  background: #f1edff;
-
-  border-color: #6041d8;
-
-  color: #6041d8;
-
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
 }
-
 
 /* =========================
-   DETALLES DEL SERVICIO
+   DETALLES DEL SERVICIO (DERECHA)
 ========================= */
-
 .service-details {
-
-  padding: 18px;
-
-  border: 1px solid #e5e7eb;
-
-  background: #f9fafc;
-
-  border-radius: 3px;
-
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
-
-
-.service-details h2 {
-
-  color: #171923;
-
-}
-
 
 .service-details label {
-
   display: block;
-
-  margin: 12px 0 6px;
-
-  font-size: 8px;
-
+  margin: 16px 0 6px;
+  font-size: 11px;
   font-weight: 700;
-
-  letter-spacing: 1px;
-
-  color: #687080;
-
+  letter-spacing: 0.5px;
+  color: #475569;
 }
-
 
 .service-details input,
 .service-details select,
 .service-details textarea {
-
   width: 100%;
-
   box-sizing: border-box;
-
-  border: 1px solid #dfe2e8;
-
+  border: 1px solid #cbd5e1;
   background: #ffffff;
-
-  padding: 10px;
-
+  padding: 11px 14px;
   font-family: inherit;
-
-  font-size: 11px;
-
+  font-size: 13px;
+  border-radius: 6px;
   outline: none;
-
+  transition: all 0.2s ease;
+  color: #1e293b;
 }
-
 
 .service-details input:focus,
 .service-details select:focus,
 .service-details textarea:focus {
-
-  border-color: #6041d8;
-
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
-
 
 .service-details textarea {
-
-  height: 72px;
-
+  height: 90px;
   resize: vertical;
-
 }
-
 
 /* =========================
    CONTACTO
 ========================= */
-
 .contact-fields {
-
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
-  gap: 10px;
-
+  gap: 12px;
 }
-
 
 /* =========================
-   BOTÓN
+   BOTÓN CONFIRMAR
 ========================= */
-
 .confirm-button {
-
   width: 100%;
-
-  margin-top: 22px;
-
-  padding: 13px;
-
+  margin-top: 24px;
+  padding: 14px;
   border: none;
-
-  background: #5b3fd3;
-
+  background: #4f46e5;
   color: #ffffff;
-
-  font-size: 13px;
-
+  font-size: 14px;
   font-weight: 700;
-
+  border-radius: 6px;
   cursor: pointer;
-
-  transition: 0.2s ease;
-
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
 }
-
 
 .confirm-button:hover {
-
-  background: #4c32bd;
-
+  background: #4338ca;
   transform: translateY(-1px);
-
+  box-shadow: 0 6px 8px -1px rgba(79, 70, 229, 0.3);
 }
-
 
 /* =========================
    FOOTER
 ========================= */
-
 .appointment-footer {
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   gap: 30px;
-
-  padding: 25px 4%;
-
-  background: #061323;
-
+  padding: 30px 4%;
+  background: #0f172a;
   color: #ffffff;
-
 }
-
 
 .appointment-footer strong {
-
-  color: #9b84ff;
-
-  font-size: 14px;
-
+  color: #818cf8;
+  font-size: 15px;
 }
-
 
 .appointment-footer p {
-
   max-width: 500px;
-
   margin-top: 10px;
-
-  font-size: 8px;
-
+  font-size: 11px;
   line-height: 1.6;
-
-  color: #c8ced8;
-
+  color: #94a3b8;
 }
-
 
 .footer-links {
-
   display: flex;
-
-  gap: 22px;
-
+  gap: 24px;
 }
-
 
 .footer-links a {
-
   color: #ffffff;
-
-  font-size: 9px;
-
+  font-size: 12px;
   text-decoration: underline;
-
 }
-
 
 /* =========================
    RESPONSIVE
 ========================= */
-
-@media (max-width: 800px) {
-
+@media (max-width: 900px) {
   .appointment-grid {
-
     grid-template-columns: 1fr;
-
   }
-
 }
 
-
 @media (max-width: 500px) {
-
   .appointment-header h1 {
-
-    font-size: 26px;
-
+    font-size: 24px;
   }
-
   .time-grid {
-
     grid-template-columns: 1fr 1fr;
-
   }
-
   .contact-fields {
-
     grid-template-columns: 1fr;
-
   }
-
   .appointment-footer {
-
     flex-direction: column;
-
     align-items: flex-start;
-
   }
-
   .footer-links {
-
     flex-wrap: wrap;
-
   }
+}
 
+/* Notificación flotante de éxito */
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #10b981;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  z-index: 1000;
+  animation: fadeInOut 0.4s ease;
+}
+
+@keyframes fadeInOut {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
 }

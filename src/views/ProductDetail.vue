@@ -2,223 +2,194 @@
 
   <div class="product-detail-page">
 
-    <!-- CONTENIDO -->
-    <main class="product-detail-container">
+<!-- CONTENIDO -->
+<main class="product-detail-layout">
 
-      <!-- BARRA LATERAL -->
-      <aside class="technical-sidebar">
+  <!-- CARGANDO -->
+  <div v-if="loading" class="detail-message">
+    Cargando información del producto...
+  </div>
 
-        <button
+  <!-- ERROR -->
+  <div v-else-if="error" class="detail-message">
+    {{ error }}
+    <button @click="cargarProducto">
+      Reintentar
+    </button>
+  </div>
+
+  <!-- DETALLE DEL PRODUCTO -->
+  <div
+    v-else-if="product"
+    class="product-detail-container"
+  >
+
+    <!-- BARRA LATERAL -->
+    <aside class="technical-sidebar">
+
+      <button
         class="back-products-button"
         @click="router.push('/productos')"
-        >
+      >
         ← VOLVER A PRODUCTOS
-        </button>
+      </button>
 
-        <span>
-          DETALLE DE PRODUCTO
-        </span>
+      <span>DETALLE DE PRODUCTO</span>
+      <span>SELECCIONADO</span>
 
-        <span>
-          SELECCIONADO
-        </span>
+      <div class="sidebar-selected">
+        ⚙ ESPECIFICACIONES
+      </div>
 
-        <div class="sidebar-selected">
-          ⚙ ESPECIFICACIONES
-        </div>
+      <a
+        href="https://wa.me/51953917816"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp-button"
+      >
+        ☎ WHATSAPP
+      </a>
 
-        <a
-          href="https://wa.me/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="whatsapp-button"
+    </aside>
+
+    <!-- CONTENIDO CENTRAL -->
+    <section class="product-detail-main">
+
+      <!-- IMAGEN -->
+      <div class="detail-image-container">
+
+        <img
+          v-if="productImage"
+          :src="productImage"
+          :alt="product.nombre"
         >
-          ☎ WHATSAPP 
-        </a>
 
-      </aside>
+        <p v-else>
+          Imagen no disponible
+        </p>
 
+      </div>
 
-      <!-- CONTENIDO CENTRAL -->
-      <section class="product-detail-main">
+      <!-- INFORMACIÓN -->
+      <div class="detail-description">
 
-        <!-- IMAGEN -->
-        <div class="detail-image-container">
+        <span class="detail-category">
+          {{ productType }}
+        </span>
 
-          <img
-            :src="product.image"
-            :alt="product.name"
-          >
+        <h1>{{ product.nombre }}</h1>
 
-        </div>
+        <p>{{ product.descripcion }}</p>
 
+      </div>
 
-        <!-- INFORMACIÓN -->
-        <div class="detail-description">
+      <!-- ESPECIFICACIONES -->
+      <div class="specification-grid">
 
-          <span class="detail-category">
-            {{ product.type }}
-          </span>
+        <article class="specification-card">
+          <span>⚙</span>
+          <h3>PROCESADOR</h3>
+          <strong>{{ getSpec('PROCESADOR') }}</strong>
+        </article>
 
-          <h1>
-            {{ product.name }}
-          </h1>
+        <article class="specification-card">
+          <span>▣</span>
+          <h3>ALMACENAMIENTO</h3>
+          <strong>{{ getSpec('ALMACENAMIENTO') }}</strong>
+        </article>
 
-          <p>
-            {{ product.description }}
-          </p>
+        <article class="specification-card">
+          <span>▯</span>
+          <h3>MEMORIA RAM</h3>
+          <strong>{{ getSpec('RAM') }}</strong>
+        </article>
 
-        </div>
+        <article class="specification-card">
+          <span>▤</span>
+          <h3>SISTEMA OPERATIVO</h3>
+          <strong>{{ getSpec('SISTEMA OPERATIVO') }}</strong>
+        </article>
 
+      </div>
+    </section>
 
-        <!-- ESPECIFICACIONES -->
-        <div class="specification-grid">
+    <!-- PANEL DERECHO -->
+    <aside class="product-summary">
 
-          <article class="specification-card">
+      <h3>⚙ Descripción del Producto</h3>
 
-            <span>⚙</span>
+      <div class="summary-item">
+        <span>Producto</span>
+        <strong>{{ product.nombre }}</strong>
+      </div>
 
-            <h3>
-              PROCESADOR
-            </h3>
+      <div class="summary-item">
+        <span>Procesador</span>
+        <strong>{{ getSpec('PROCESADOR') }}</strong>
+      </div>
 
-            <strong>
-              {{ product.specs[0]?.[1] }}
-            </strong>
+      <div class="summary-item">
+        <span>Almacenamiento</span>
+        <strong>{{ getSpec('ALMACENAMIENTO') }}</strong>
+      </div>
 
-          </article>
+      <div class="summary-item">
+        <span>Memoria</span>
+        <strong>{{ getSpec('RAM') }}</strong>
+      </div>
 
+      <div class="summary-item">
+        <span>Pantalla</span>
+        <strong>{{ getSpec('PANTALLA') }}</strong>
+      </div>
 
-          <article class="specification-card">
+      <div class="summary-item">
+        <span>Sistema operativo</span>
+        <strong>{{ getSpec('SISTEMA OPERATIVO') }}</strong>
+      </div>
 
-            <span>▣</span>
+      <div class="summary-item">
+        <span>Batería</span>
+        <strong>{{ getSpec('BATERÍA') }}</strong>
+      </div>
 
-            <h3>
-              ALMACENAMIENTO
-            </h3>
+      <div class="summary-item">
+        <span>Cargador</span>
+        <strong>{{ getSpec('CARGADOR') }}</strong>
+      </div>
 
-            <strong>
-              {{ product.specs[2]?.[1] }}
-            </strong>
+      <div class="summary-item">
+        <span>Garantía</span>
+        <strong>{{ getSpec('GARANTÍA') }}</strong>
+      </div>
 
-          </article>
+      <!-- PRECIO -->
+      <div class="estimated-total">
+        <span>PRECIO</span>
 
+        <strong>
+          S/
+          {{ Number(product.precio).toLocaleString('es-PE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          }) }}
+        </strong>
+      </div>
 
-          <article class="specification-card">
-
-            <span>▯</span>
-
-            <h3>
-              MEMORIA
-            </h3>
-
-            <strong>
-              {{ product.specs[1]?.[1] }}
-            </strong>
-
-          </article>
-
-
-          <article class="specification-card">
-
-            <span>▤</span>
-
-            <h3>
-              SISTEMA OPERATIVO
-            </h3>
-
-            <strong>
-              WINDOWS 10 PRO
-            </strong>
-
-
-          </article>
-
-        </div>
-
-      </section>
-
-
-      <!-- PANEL DERECHO -->
-      <aside class="product-summary">
-
-        <h3>
-          ⚙ Descripción del Producto
-        </h3>
-
-
-        <div class="summary-item">
-          <span>Producto</span>
-          <strong>{{ product.name }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Procesador</span>
-          <strong>{{ product.specs[0]?.[1] }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Almacenamiento</span>
-          <strong>{{ product.specs[2]?.[1] }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Memoria</span>
-          <strong>{{ product.specs[1]?.[1] }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Pantalla</span>
-          <strong> 14 pulgadas</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Sistema Operativo</span>
-          <strong>Windows 10 PRO</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Batería</span>
-          <strong> Nueva </strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Cargador</span>
-          <strong> Nuevo </strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Garantía</span>
-          <strong> 6 meses </strong>
-        </div>
-
-
-        <!-- PRECIO -->
-        <div class="estimated-total">
-
-          <span>
-            PRECIO
-          </span>
-
-          <strong>
-            {{ product.price }}
-          </strong>
-
-        </div>
-
-
-        <button class="buy-button" @click="addToCart">
+      <button
+        class="buy-button"
+        @click="addToCart"
+      >
         REALIZAR COMPRA →
-        </button>
+      </button>
 
+      <small>🚚 Consulta disponibilidad y envío</small>
 
-        <small>
-          🚚 Consulta disponibilidad y envío
-        </small>
+    </aside>
 
-      </aside>
+  </div>
+</main>
 
-    </main>
 
 
     <!-- ORION ASSIST -->
@@ -262,652 +233,299 @@
 
 <script setup>
 
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import '../styles/product-detail.css'
 
 const route = useRoute()
 const router = useRouter()
 
-
-// ===============================
-// PRODUCTOS
-// ===============================
-
-const products = [
-
-  {
-    category: 'laptops',
-    image: '/src/assets/images/Laptop Dell.jpg',
-    type: 'LAPTOP',
-    name: 'Dell INSPIRON 3421',
-
-    specs: [
-      ['PROCESADOR', 'Intel Pentium 2.90 GHz'],
-      ['RAM', '6 GB'],
-      ['ALMACENAMIENTO', '1 TB - HDD']
-    ],
-
-    price: 'S/ 649.00',
-
-    description:
-      'Equipo confiable para trabajo, estudio y tareas profesionales.'
-  },
+const API_URL = 'http://localhost:3000/api'
 
 
-  {
-    category: 'laptops',
-    image: '/src/assets/images/Lenovo Yoga 7.jpg',
-    type: 'LAPTOP',
-    name: 'LENOVO YOGA',
+// =====================================
+// PRODUCTO
+// =====================================
 
-    specs: [
-      ['PROCESADOR', 'Intel Core i5'],
-      ['RAM', '12 GB'],
-      ['SSD NVMe', '500 GB']
-    ],
+const product = ref(null)
+const specifications = ref([])
 
-    price: 'S/ 1,699',
-
-    description:
-      'Laptop convertible ideal para trabajo, estudio y productividad.'
-  },
+const loading = ref(true)
+const error = ref('')
 
 
-  {
-    category: 'laptops',
-    image: '/src/assets/images/hp.png',
-    type: 'LAPTOP',
-    name: 'HP ZBook Fury 16',
+// =====================================
+// CARGAR PRODUCTO
+// =====================================
 
-    specs: [
-      ['PROCESADOR', 'Intel Core i9'],
-      ['RAM', '32 GB'],
-      ['SSD', '1 TB']
-    ],
+const cargarProducto = async () => {
+  loading.value = true
+  error.value = ''
+  product.value = null
+  specifications.value = []
 
-    price: 'S/ 3,899',
+  try {
+    const id = route.query.id
 
-    description:
-      'Workstation profesional de alto rendimiento para tareas exigentes.'
-  },
+    if (!id) {
+      throw new Error('No se recibió el ID del producto en la URL.')
+    }
 
+    // =================================
+    // OBTENER PRODUCTO
+    // =================================
 
-  {
-    category: 'pc',
-    image: '/src/assets/images/pc.jpg',
-    type: 'PC',
-    name: 'PC ORION GAMING',
+    const responseProducto = await fetch(
+      `${API_URL}/productos/${encodeURIComponent(id)}`
+    )
 
-    specs: [
-      ['PROCESADOR', 'Intel Core i5'],
-      ['RAM', '16 GB'],
-      ['SSD', '500 GB']
-    ],
+    if (!responseProducto.ok) {
+      throw new Error(
+        `Error al cargar el producto: HTTP ${responseProducto.status}`
+      )
+    }
 
-    price: 'S/ 2,199',
+    const dataProducto = await responseProducto.json()
 
-    description:
-      'PC de alto rendimiento diseñada para gaming y entretenimiento.'
-  },
+    product.value = dataProducto.datos || dataProducto.producto || dataProducto
 
-
-  {
-    category: 'pc',
-    image: '/src/assets/images/pc2.jpg',
-    type: 'PC',
-    name: 'PC PROFESIONAL',
-
-    specs: [
-      ['PROCESADOR', 'Intel Core i7'],
-      ['RAM', '32 GB'],
-      ['SSD', '1 TB']
-    ],
-
-    price: 'S/ 3,299',
-
-    description:
-      'Equipo profesional para empresas, oficinas y aplicaciones exigentes.'
-  },
+    if (
+      !product.value ||
+      !product.value.id_producto
+    ) {
+      throw new Error('La API no devolvió un producto válido.')
+    }
 
 
-  {
-    category: 'impresoras',
-    image: '/src/assets/images/impresora.jpg',
-    type: 'IMPRESORA',
-    name: 'EPSON MULTIFUNCIONAL',
+    // =================================
+    // OBTENER ESPECIFICACIONES
+    // =================================
 
-    specs: [
-      ['TIPO', 'Multifuncional'],
-      ['CONEXIÓN', 'WiFi'],
-      ['FUNCIÓN', 'Impresión / Escáner']
-    ],
+    const responseSpecs = await fetch(
+      `${API_URL}/productos-especificaciones/producto/${encodeURIComponent(id)}`
+    )
 
-    price: 'S/ 899',
+    if (!responseSpecs.ok) {
+      throw new Error(
+        `Error al cargar las especificaciones: HTTP ${responseSpecs.status}`
+      )
+    }
 
-    description:
-      'Impresora multifuncional ideal para hogar, oficina y pequeños negocios.'
-  },
+    const dataSpecs = await responseSpecs.json()
 
+    specifications.value =
+      dataSpecs.datos ||
+      dataSpecs.especificaciones ||
+      (Array.isArray(dataSpecs) ? dataSpecs : [])
 
-  {
-    category: 'impresoras',
-    image: '/src/assets/images/impresora2.jpg',
-    type: 'IMPRESORA',
-    name: 'EPSON ECOTANK',
-
-    specs: [
-      ['TIPO', 'Multifuncional'],
-      ['CONEXIÓN', 'WiFi / USB'],
-      ['SISTEMA', 'EcoTank']
-    ],
-
-    price: 'S/ 1,099',
-
-    description:
-      'Impresora EcoTank con sistema de tinta de alto rendimiento.'
-  },
+  } catch (err) {
+    console.error('Error cargando producto:', err)
+    error.value = err.message ||
+      'No se pudo cargar la información del producto.'
+  } finally {
+    loading.value = false
+  }
+}
 
 
-  {
-    category: 'accesorios',
-    image: '/src/assets/images/accesorio.jpg',
-    type: 'ACCESORIO',
-    name: 'MOUSE GAMER',
+// =====================================
+// OBTENER ESPECIFICACIÓN
+// =====================================
 
-    specs: [
-      ['TIPO', 'Gaming'],
-      ['CONEXIÓN', 'USB'],
-      ['ILUMINACIÓN', 'RGB']
-    ],
-
-    price: 'S/ 59',
-
-    description:
-      'Mouse gamer diseñado para ofrecer precisión y comodidad.'
-  },
-
-
-  {
-    category: 'accesorios',
-    image: '/src/assets/images/accesorio2.jpg',
-    type: 'ACCESORIO',
-    name: 'MOCHILA PARA LAPTOP',
-
-    specs: [
-      ['TAMAÑO', '15.6 pulgadas'],
-      ['MATERIAL', 'Resistente'],
-      ['PROTECCIÓN', 'Acolchada']
-    ],
-
-    price: 'S/ 89',
-
-    description:
-      'Mochila resistente con protección acolchada para laptops.'
+const getSpec = (nombreBuscado) => {
+  if (!specifications.value || specifications.value.length === 0) {
+    return 'No disponible'
   }
 
-]
+  const buscado = nombreBuscado
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+
+  const encontrada = specifications.value.find((spec) => {
+    const nombreSpec = String(spec.nombre || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase()
+
+    if (buscado === 'RAM' || buscado === 'MEMORIA RAM' || buscado === 'MEMORIA') {
+      return nombreSpec === 'RAM' || nombreSpec === 'MEMORIA' || nombreSpec.includes('MEMORIA')
+    }
+
+    if (buscado === 'ALMACENAMIENTO') {
+      return nombreSpec.includes('ALMACENAMIENTO') ||
+        nombreSpec.includes('DISCO') ||
+        nombreSpec.includes('SSD') ||
+        nombreSpec.includes('HDD')
+    }
+
+    return nombreSpec.includes(buscado)
+  })
+
+  return encontrada?.valor || 'No disponible'
+}
 
 
-// ===============================
-// PRODUCTO SELECCIONADO
-// ===============================
+// =====================================
+// IMAGEN DINÁMICA CON VITE (CORREGIDA)
+// =====================================
 
-const product = computed(() => {
+const productImage = computed(() => {
+  if (!product.value?.imagen) {
+    return ''
+  }
 
-  return products.find(
-    item => item.name === route.query.name
+  try {
+    const imageName = product.value.imagen.split('/').pop().trim()
+    const catId = Number(product.value.id_categoria)
+
+    // Mapeo según la categoría del producto (1: Laptops/General, 2: PC, 3: Impresoras, 4: Accesorios)
+    if (catId === 2) {
+      return new URL(`../assets/PC/${imageName}`, import.meta.url).href
+    } else if (catId === 3) {
+      return new URL(`../assets/impresoras/${imageName}`, import.meta.url).href
+    } else if (catId === 4) {
+      return new URL(`../assets/Accesorios/${imageName}`, import.meta.url).href
+    } else {
+      return new URL(`../assets/images_productos/${imageName}`, import.meta.url).href
+    }
+  } catch (e) {
+    console.warn('Error resolviendo imagen del producto:', product.value.imagen, e)
+    return ''
+  }
+})
+
+
+// =====================================
+// CATEGORÍA
+// =====================================
+
+const productType = computed(() => {
+
+  if (!product.value) {
+    return ''
+  }
+
+  const categorias = {
+
+    1: 'LAPTOP',
+    2: 'PC',
+    3: 'IMPRESORA',
+    4: 'ACCESORIO'
+
+  }
+
+  return (
+    categorias[product.value.id_categoria]
+    || 'PRODUCTO'
   )
 
 })
 
-// ===============================
+
+// =====================================
 // ORION ASSIST
-// ===============================
+// =====================================
 
 const userMessage = ref('')
 
 const chatMessages = ref([
+
   {
     type: 'bot',
-    text: 'Hola 👋 Soy ORION ASSIST. ¿Qué deseas saber sobre este equipo?'
+    text:
+      'Hola 👋 Soy ORION ASSIST. ¿Qué deseas saber sobre este equipo?'
   }
+
 ])
 
 
-// ===============================
-// BOTONES RÁPIDOS
-// ===============================
+// =====================================
+// AGREGAR AL CARRITO
+// =====================================
 
-const quickQuestions = [
-  {
-    label: '💰 Precio',
-    question: '¿Cuál es el precio?'
-  },
-  {
-    label: '⚙ Especificaciones',
-    question: '¿Cuáles son las especificaciones?'
-  },
-  {
-    label: '🎓 ¿Sirve para estudiar?',
-    question: '¿Sirve para estudiar?'
-  },
-  {
-    label: '🛡 Garantía',
-    question: '¿Qué garantía tiene?'
-  },
-  {
-    label: '🛒 Comprar',
-    question: 'Quiero comprar este equipo'
-  }
-]
+const addToCart = () => {
 
-
-// ===============================
-// OBTENER ESPECIFICACIÓN
-// ===============================
-
-const getSpec = (name) => {
-
-  if (!product.value?.specs) {
-    return 'No disponible'
-  }
-
-  const spec = product.value.specs.find(
-    item => item[0].toUpperCase().includes(name.toUpperCase())
-  )
-
-  return spec ? spec[1] : 'No disponible'
-}
-
-
-// ===============================
-// PROCESAR PREGUNTA
-// ===============================
-
-const sendMessage = (message = null) => {
-
-  const question = message || userMessage.value.trim()
-
-  if (!question) {
+  if (!product.value) {
     return
   }
 
+  const cart =
+    JSON.parse(
+      localStorage.getItem('orion-cart') || '[]'
+    )
+
+
+  const existingProduct =
+    cart.find(
+      item =>
+        Number(item.id_producto) ===
+        Number(product.value.id_producto)
+    )
 
-  // Mostrar pregunta del usuario
-
-  chatMessages.value.push({
-    type: 'user',
-    text: question
-  })
-
-
-  const q = question.toLowerCase()
-
-  let response = ''
-
-
-  // ===============================
-  // PRODUCTO
-  // ===============================
-
-  if (
-    q.includes('qué equipo') ||
-    q.includes('que equipo') ||
-    q.includes('producto') ||
-    q.includes('modelo')
-  ) {
-
-    response =
-      `Estás viendo el ${product.value.name}. ${product.value.description}`
-
-  }
-
-
-  // ===============================
-  // PRECIO
-  // ===============================
-
-  else if (
-    q.includes('precio') ||
-    q.includes('cuánto cuesta') ||
-    q.includes('cuanto cuesta') ||
-    q.includes('vale')
-  ) {
-
-    response =
-      `💰 El precio actual del ${product.value.name} es ${product.value.price}.`
-
-  }
-
-
-  // ===============================
-  // ESPECIFICACIONES
-  // ===============================
-
-  else if (
-    q.includes('especificaciones') ||
-    q.includes('características') ||
-    q.includes('caracteristicas')
-  ) {
-
-    const processor = getSpec('PROCESADOR')
-    const ram = getSpec('RAM')
-    const storage =
-      getSpec('HDD') !== 'No disponible'
-        ? getSpec('HDD')
-        : getSpec('SSD')
-
-    response =
-      `⚙ Especificaciones principales:\n\n` +
-      `• Procesador: ${processor}\n` +
-      `• Memoria RAM: ${ram}\n` +
-      `• Almacenamiento: ${storage}`
-
-  }
-
-
-  // ===============================
-  // PROCESADOR
-  // ===============================
-
-  else if (
-    q.includes('procesador') ||
-    q.includes('cpu') ||
-    q.includes('procesa')
-  ) {
-
-    response =
-      `⚙ Este equipo cuenta con ${getSpec('PROCESADOR')}.`
-
-  }
-
-
-  // ===============================
-  // RAM / MEMORIA
-  // ===============================
-
-  else if (
-    q.includes('ram') ||
-    q.includes('memoria')
-  ) {
-
-    response =
-      `💾 Este equipo cuenta con ${getSpec('RAM')}.`
-
-  }
-
-
-  // ===============================
-  // ALMACENAMIENTO
-  // ===============================
-
-  else if (
-    q.includes('disco') ||
-    q.includes('almacenamiento') ||
-    q.includes('hdd') ||
-    q.includes('ssd')
-  ) {
-
-    const storage =
-      getSpec('HDD') !== 'No disponible'
-        ? getSpec('HDD')
-        : getSpec('SSD')
-
-    response =
-      `💽 El almacenamiento de este equipo es ${storage}.`
-
-  }
-
-
-  // ===============================
-  // WINDOWS
-  // ===============================
-
-  else if (
-    q.includes('windows') ||
-    q.includes('sistema') ||
-    q.includes('sistema operativo')
-  ) {
-
-    response =
-      '🪟 Este equipo se entrega con Windows 10 PRO.'
-
-  }
-
-
-  // ===============================
-  // GARANTÍA
-  // ===============================
-
-  else if (
-    q.includes('garantia') ||
-    q.includes('garantía')
-  ) {
-
-    response =
-      '🛡 Este equipo cuenta con 6 meses de garantía.'
-
-  }
-
-
-  // ===============================
-  // BATERÍA
-  // ===============================
-
-  else if (
-    q.includes('bateria') ||
-    q.includes('batería')
-  ) {
-
-    response =
-      '🔋 La batería de este equipo es nueva.'
-
-  }
-
-
-  // ===============================
-  // CARGADOR
-  // ===============================
-
-  else if (
-    q.includes('cargador') ||
-    q.includes('carga')
-  ) {
-
-    response =
-      '🔌 El equipo incluye cargador nuevo y original.'
-
-  }
-
-  // Componentes nuevos
-
-  else if (
-    q.includes('originales') ||
-    q.includes('nuevos') ||
-    q.includes('reacondicionados') ||
-    q.includes('reacondicionado') ||
-    q.includes('Reacondicionados')
-  ) {
-
-    response =
-      'Nuestros productos son importados de Lima, todos los productos son originales. Salen sin ninguna falla tecnica'
-
-  }
-
-
-  // ===============================
-  // OFFICE
-  // ===============================
-
-  else if (
-    q.includes('office') ||
-    q.includes('word') ||
-    q.includes('PowerPoint') ||
-    q.includes('analisis de datos') ||
-    q.includes('excel')
-  ) {
-
-    response =
-      '📄 Este equipo es adecuado para trabajar con Office, Word, Excel, PowerPoint y tareas de oficina.'
-
-  }
-
-
-// ESTUDIO
-else if (
-  q.includes('estudio') ||
-  q.includes('estudiar') ||
-  q.includes('universidad') ||
-  q.includes('colegio') ||
-  q.includes('clases') ||
-  q.includes('tareas') ||
-  q.includes('estudiante') ||
-  q.includes('para estudiar')
-) {
-
-  response =
-    `Sí 👍 El ${product.value.name} es una buena opción para estudiar. Puedes utilizarlo para clases virtuales, Word, Excel, PowerPoint, navegación por internet, investigaciones y trabajos académicos.`
-}
-
-
-  // ===============================
-  // COMPRA
-  // ===============================
-
-  else if (
-    q.includes('comprar') ||
-    q.includes('compra') ||
-    q.includes('cuanto esta') ||
-    q.includes('adquirir')
-  ) {
-
-    response =
-      `🛒 Excelente elección. El ${product.value.name} tiene un precio de ${product.value.price}. Puedes comunicarte con nosotros por WhatsApp para consultar disponibilidad y coordinar tu compra.`
-
-  }
-
-
-  // ===============================
-  // RECOMENDACIÓN
-  // ===============================
-
-  else if (
-    q.includes('recomiendas') ||
-    q.includes('recomienda') ||
-    q.includes('bueno') ||
-    q.includes('sirve')
-  ) {
-
-    response =
-      `👍 Sí. El ${product.value.name} puede ser una buena opción para trabajo, estudio y tareas profesionales. Su precio actual es ${product.value.price}.`
-
-  }
-
-  // Asesor
-
-  else if (
-    q.includes('Asesor') ||
-    q.includes('asesor') ||
-    q.includes('Especialista') ||
-    q.includes('Tencico') ||
-    q.includes('numero') ||
-    q.includes('Encargado')
-  ) {
-
-    response =
-      'Si quieres comunicarte con un asesor, puedes dirigirte al panel izquierdo, Dar click y redirijirá al WhatssApp o llamar al 953917816'
-
-  }
-
-   // Ubicación
-
-  else if (
-    q.includes('ubican') ||
-    q.includes('tienda fisica') ||
-    q.includes('local') ||
-    q.includes('local comercial')
-  ) {
-
-    response =
-      'Nos ubicamos en Av. Jorge Chávez N°1104 - Chiclayo'
-
-  }
-
-
-  // ===============================
-  // SALUDO
-  // ===============================
-
-  else if (
-    q.includes('hola') ||
-    q.includes('Hola') ||
-    q.includes('HOLA') ||
-    q.includes('buenas') ||
-    q.includes('buenos dias') ||
-    q.includes('buenas tardes') ||
-    q.includes('buenas noches') ||
-    q.includes('BUENAS')
-  ) {
-
-    response =
-      `Hola 👋 Bienvenido a ORION SYSTEM. ¿Qué deseas saber sobre el ${product.value.name}?`
-
-  }
-
-
-  // ===============================
-  // NO RECONOCIDA
-  // ===============================
-
-  else {
-
-    response =
-      `Puedo ayudarte con información sobre el ${product.value.name}. Puedes preguntarme por el precio, especificaciones, procesador, RAM, almacenamiento, Windows, garantía, batería, cargador o si es recomendable para estudiar.`
-
-  }
-
-
-  // ===============================
-  // RESPUESTA DEL BOT
-  // ===============================
-
-  setTimeout(() => {
-
-    chatMessages.value.push({
-      type: 'bot',
-      text: response
-    })
-
-  }, 300)
-
-
-  // Limpiar campo
-
-  userMessage.value = ''
-
-}
-
-const addToCart = () => {
-  const cart = JSON.parse(localStorage.getItem('orion-cart') || '[]')
-
-  const existingProduct = cart.find(
-    item => item.name === product.value.name
-  )
 
   if (existingProduct) {
+
     existingProduct.quantity += 1
+
   } else {
+
+    cart.path = '/carrito'
     cart.push({
-      ...product.value,
+
+      id_producto:
+        product.value.id_producto,
+
+      nombre:
+        product.value.nombre,
+
+      name:
+        product.value.nombre,
+
+      precio:
+        product.value.precio,
+
+      image:
+        product.value.imagen,
+
+      descripcion:
+        product.value.descripcion,
+
+      marca:
+        product.value.marca,
+
+      modelo:
+        product.value.modelo,
+
+      category: productType.value,
+      type: productType.value,
+
       quantity: 1
+
     })
+
   }
 
-  localStorage.setItem('orion-cart', JSON.stringify(cart))
+
+  localStorage.setItem(
+    'orion-cart',
+    JSON.stringify(cart)
+  )
+
 
   router.push('/carrito')
+
 }
 
+
+// =====================================
+// INICIAR
+// =====================================
+
+onMounted(() => {
+
+  cargarProducto()
+
+})
 
 </script>

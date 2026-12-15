@@ -113,7 +113,7 @@ import { ref, computed } from 'vue'
 import '../styles/services.css'
 import laptopImg from '../assets/images_servicios/ReparacionLaptops.jpg'
 import pcImg from '../assets/images_servicios/ReparacionPC.png'
-import impresorasImg from '../assets/images_servicios/ReparacionImpresoras.jpg'
+import impresorasImg from '../assets/images_servicios/Reparacionimpresoras.jpg'
 
 const selectedService = ref('laptops')
 

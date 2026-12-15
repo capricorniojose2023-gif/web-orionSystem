@@ -111,14 +111,17 @@
 <script setup>
 import { ref, computed } from 'vue'
 import '../styles/services.css'
+import laptopImg from '../assets/images_servicios/ReparacionLaptops.jpg'
+import pcImg from '../assets/images_servicios/ReparacionPC.png'
+import impresorasImg from '../assets/images_servicios/ReparacionImpresoras.jpg'
 
 const selectedService = ref('laptops')
 
 // Objeto que mapea cada categoría con la ruta de su respectiva imagen
 const serviceImages = {
-  laptops: '/src/assets/images_servicios/ReparacionLaptops.jpg',
-  pc: '/src/assets/images_servicios/ReparacionPC.png',          // Reemplaza con la ruta real de tu imagen para PC
-  impresoras: '/src/assets/images_servicios/Reparacionimpresoras.jpg' // Reemplaza con la ruta real de tu imagen para Impresoras
+  laptops: laptopImg,
+  pc: pcImg,
+  impresoras: impresorasImg
 }
 
 // Propiedad computada que cambia la imagen según la categoría seleccionada

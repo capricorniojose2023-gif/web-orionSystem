@@ -1,6 +1,6 @@
 <template>
   <div class="appointment-page">
-    
+
     <!-- NOTIFICACIÓN FLOTANTE DE ÉXITO -->
     <div v-if="notification.show" class="toast-notification">
       ✅ {{ notification.message }}
@@ -35,6 +35,10 @@
               </div>
             </div>
 
+            <div class="selected-date-info">
+              Fecha elegida: <strong>{{ fechaSeleccionadaTexto }}</strong>
+            </div>
+
             <div class="calendar">
               <!-- Días de la semana -->
               <div
@@ -59,7 +63,7 @@
                 class="calendar-day"
                 :class="{
                   selected: selectedDay === dayObj.day,
-                  disabled: dayObj.isSunday
+                  disabled: dayObj.isSunday || dayObj.isPast
                 }"
                 @click="seleccionarDia(dayObj)"
               >
@@ -83,7 +87,7 @@
                 }"
                 @click="selectedTimeId = horario.id_horario"
               >
-                {{ formatTime(horario.hora_inicio) }} 
+                {{ formatTime(horario.hora_inicio) }}
                 <span v-if="horario.hora_fin">- {{ formatTime(horario.hora_fin) }}</span>
               </button>
             </div>
@@ -182,6 +186,8 @@
 import { reactive, ref, computed, onMounted } from 'vue'
 import '../styles/appointment.css'
 
+const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onrender.com/api'
+
 const weekDays = [
   'LUNES',
   'MARTES',
@@ -223,10 +229,17 @@ const notification = reactive({
 // Nombre del mes visible
 const nombreMesActual = computed(() => nombresMeses[currentMonth.value])
 
+// Fecha formateada visible para el usuario
+const fechaSeleccionadaTexto = computed(() => {
+  if (!selectedDay.value) return 'Ninguna seleccionada'
+  const mes = String(currentMonth.value + 1).padStart(2, '0')
+  const dia = String(selectedDay.value).padStart(2, '0')
+  return `${currentYear.value}-${mes}-${dia}`
+})
+
 // Días de relleno antes de que comience el mes (alineación con Lunes como primer día)
 const paddingDays = computed(() => {
   const firstDay = new Date(currentYear.value, currentMonth.value, 1).getDay()
-  // JavaScript considera 0 = Domingo. Ajustamos para que Lunes = 0, ..., Domingo = 6
   return firstDay === 0 ? 6 : firstDay - 1
 })
 
@@ -234,12 +247,19 @@ const paddingDays = computed(() => {
 const daysInMonth = computed(() => {
   const totalDays = new Date(currentYear.value, currentMonth.value + 1, 0).getDate()
   const daysList = []
+  const hoyInicio = new Date(
+    currentDate.value.getFullYear(),
+    currentDate.value.getMonth(),
+    currentDate.value.getDate()
+  )
 
   for (let d = 1; d <= totalDays; d++) {
-    const dayOfWeek = new Date(currentYear.value, currentMonth.value, d).getDay()
+    const fechaIterada = new Date(currentYear.value, currentMonth.value, d)
+    const dayOfWeek = fechaIterada.getDay()
     daysList.push({
       day: d,
-      isSunday: dayOfWeek === 0 // 0 representa el domingo
+      isSunday: dayOfWeek === 0,
+      isPast: fechaIterada < hoyInicio
     })
   }
 
@@ -261,13 +281,17 @@ function cambiarMes(dir) {
 
   currentMonth.value = newMonth
   currentYear.value = newYear
-  selectedDay.value = null // Reiniciar selección al cambiar de mes
+  selectedDay.value = null
 }
 
-// Seleccionar día evitando domingos
+// Seleccionar día evitando domingos y fechas pasadas
 function seleccionarDia(dayObj) {
   if (dayObj.isSunday) {
     alert('Los domingos no son laborables. Por favor elija de lunes a sábado.')
+    return
+  }
+  if (dayObj.isPast) {
+    alert('No puedes seleccionar una fecha pasada.')
     return
   }
   selectedDay.value = dayObj.day
@@ -275,7 +299,7 @@ function seleccionarDia(dayObj) {
 
 onMounted(async () => {
   try {
-    const response = await fetch('http://localhost:3000/api/horarios')
+    const response = await fetch(`${API_URL}/horarios`)
     const data = await response.json()
     if (response.ok) {
       times.value = Array.isArray(data) ? data : (data.horarios || [])
@@ -335,7 +359,7 @@ async function confirmAppointment() {
   }
 
   try {
-    const response = await fetch('http://localhost:3000/api/citas', {
+    const response = await fetch(`${API_URL}/citas`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -5,7 +5,7 @@
       <!-- LOGO -->
       <div class="logo-container">
         <img
-          src="../assets/images/imagenOrion.jpg"
+          :src="logoOrion"
           alt="ORION SYSTEM CORPORATION"
           class="orion-logo"
         />
@@ -137,7 +137,10 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import logoOrion from '../assets/images/imagenOrion.jpg'
 import '../styles/registro.css'
+
+const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onrender.com/api'
 
 const router = useRouter()
 
@@ -154,18 +157,18 @@ const registrarse = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:3000/api/auth/register', {
-    method: 'POST',
-    headers: {
-    'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-    nombre: nombre.value,
-    email: email.value,
-    password: password.value,
-    acepta_terminos: aceptaTerminos.value
-  })
-})
+    const response = await fetch(`${API_URL}/auth/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        nombre: nombre.value,
+        email: email.value,
+        password: password.value,
+        acepta_terminos: aceptaTerminos.value
+      })
+    })
 
     const data = await response.json()
 

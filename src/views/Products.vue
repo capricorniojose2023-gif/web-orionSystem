@@ -135,8 +135,13 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import '../styles/products.css'
 
-const API_URL = 'http://localhost:3000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onrender.com/api'
 const router = useRouter()
+
+const assetModules = import.meta.glob(
+  '../assets/{PC,impresoras,Accesorios,images_productos}/*',
+  { eager: true, import: 'default' }
+)
 
 const selectedCategory = ref('laptops')
 const products = ref([])
@@ -186,28 +191,38 @@ const obtenerCategoria = (id_categoria) => {
 // IMAGEN DINÁMICA CON VITE SEGÚN SU CARPETA REAL
 // =====================================================
 const obtenerImagen = (product) => {
-  const imageName = product.imagen
-  const categoriaId = Number(product.id_categoria)
+  const rawImg = product?.imagen ? String(product.imagen).trim() : ''
+  const categoriaId = Number(product?.id_categoria)
 
-  try {
-    if (imageName) {
-      // Validamos y apuntamos a la subcarpeta correspondiente según el ID de la categoría
-      if (categoriaId === 3) {
-        return new URL(`../assets/impresoras/${imageName}`, import.meta.url).href
-      } else if (categoriaId === 2) {
-        return new URL(`../assets/PC/${imageName}`, import.meta.url).href
-      } else if (categoriaId === 4) {
-        return new URL(`../assets/Accesorios/${imageName}`, import.meta.url).href
-      } else {
-        return new URL(`../assets/images_productos/${imageName}`, import.meta.url).href
-      }
-    }
-  } catch (e) {
-    console.warn(`No se encontró la imagen en su subcarpeta para: ${imageName}`, e)
+  const defaultKey = '../assets/images_productos/Laptop Dell.jpg'
+  const fallbackImg = assetModules[defaultKey] || ''
+
+  if (!rawImg) {
+    return fallbackImg
   }
 
-  // Fallback por defecto si no encuentra la imagen
-  return new URL('../assets/images_productos/Laptop Dell.jpg', import.meta.url).href
+  if (rawImg.startsWith('http://') || rawImg.startsWith('https://')) {
+    return rawImg
+  }
+
+  const imageName = rawImg.split('/').pop().trim()
+
+  let folder = 'images_productos'
+  if (categoriaId === 3) folder = 'impresoras'
+  else if (categoriaId === 2) folder = 'PC'
+  else if (categoriaId === 4) folder = 'Accesorios'
+
+  const exactKey = `../assets/${folder}/${imageName}`
+  if (assetModules[exactKey]) {
+    return assetModules[exactKey]
+  }
+
+  const lowerTarget = imageName.toLowerCase()
+  const matchKey = Object.keys(assetModules).find((key) =>
+    key.toLowerCase().endsWith(`/${lowerTarget}`)
+  )
+
+  return matchKey ? assetModules[matchKey] : fallbackImg
 }
 
 const productosFormateados = computed(() => {

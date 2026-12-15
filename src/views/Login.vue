@@ -85,6 +85,8 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import '../styles/login.css'
 
+const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onrender.com/api'
+
 const router = useRouter()
 const email = ref('')
 const password = ref('')
@@ -102,7 +104,7 @@ onMounted(() => {
 // Función tradicional de login
 const iniciarSesion = async () => {
   try {
-    const response = await fetch('http://localhost:3000/api/auth/login', {
+    const response = await fetch(`${API_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email.value, password: password.value })
@@ -126,10 +128,14 @@ const iniciarSesion = async () => {
 
 // Función para manejar Google Sign-In
 const loginConGoogle = () => {
-  // Asegúrate de colocar aquí tu Client ID de Google Cloud Console
   const CLIENT_ID = 'TU_GOOGLE_CLIENT_ID.apps.googleusercontent.com'
 
-  const client = google.accounts.oauth2.initTokenClient({
+  if (!window.google?.accounts?.oauth2) {
+    alert('Google Sign-In aún se está cargando. Intenta de nuevo en un segundo.')
+    return
+  }
+
+  const client = window.google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID,
     scope: 'email profile',
     callback: async (response) => {
@@ -145,7 +151,7 @@ const loginConGoogle = () => {
 // Enviar el token de Google a tu backend Node.js
 const enviarTokenGoogleAlBackend = async (googleAccessToken) => {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/google', {
+    const res = await fetch(`${API_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: googleAccessToken })

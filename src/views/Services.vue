@@ -116,9 +116,9 @@ const selectedService = ref('laptops')
 
 // Objeto que mapea cada categoría con la ruta de su respectiva imagen
 const serviceImages = {
-  laptops: '/src/assets/images_servicios/Reparacion Laptops.jpg',
-  pc: '/src/assets/images_servicios/Reparacion PC.png',          // Reemplaza con la ruta real de tu imagen para PC
-  impresoras: '/src/assets/images_servicios/Reparacion Impresoras.jpg' // Reemplaza con la ruta real de tu imagen para Impresoras
+  laptops: '/src/assets/images_servicios/ReparacionLaptops.jpg',
+  pc: '/src/assets/images_servicios/ReparacionPC.png',          // Reemplaza con la ruta real de tu imagen para PC
+  impresoras: '/src/assets/images_servicios/Reparacionimpresoras.jpg' // Reemplaza con la ruta real de tu imagen para Impresoras
 }
 
 // Propiedad computada que cambia la imagen según la categoría seleccionada

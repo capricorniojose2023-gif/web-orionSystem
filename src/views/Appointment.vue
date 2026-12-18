@@ -302,7 +302,9 @@ onMounted(async () => {
     const response = await fetch(`${API_URL}/horarios`)
     const data = await response.json()
     if (response.ok) {
-      times.value = Array.isArray(data) ? data : (data.horarios || [])
+      times.value = Array.isArray(data)
+        ? data
+        : (data.datos || data.horarios || [])
     }
   } catch (error) {
     console.error('Error al cargar los horarios:', error)

@@ -139,7 +139,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onr
 const router = useRouter()
 
 const assetModules = import.meta.glob(
-  '../assets/{PC,impresoras,Accesorios,images_productos}/*',
+  '../assets/{PC,impresoras,Accesorios,images_productos,images}/*',
   { eager: true, import: 'default' }
 )
 
@@ -187,6 +187,15 @@ const obtenerCategoria = (id_categoria) => {
   return categorias[id_categoria] || 'otros'
 }
 
+const buscarAssetPorNombre = (fileName) => {
+  if (!fileName) return ''
+  const target = fileName.trim().toLowerCase()
+  const matchKey = Object.keys(assetModules).find((key) =>
+    key.toLowerCase().endsWith(`/${target}`)
+  )
+  return matchKey ? assetModules[matchKey] : ''
+}
+
 // =====================================================
 // IMAGEN DINÁMICA CON VITE SEGÚN SU CARPETA REAL
 // =====================================================
@@ -194,35 +203,50 @@ const obtenerImagen = (product) => {
   const rawImg = product?.imagen ? String(product.imagen).trim() : ''
   const categoriaId = Number(product?.id_categoria)
 
-  const defaultKey = '../assets/images_productos/Laptop Dell.jpg'
-  const fallbackImg = assetModules[defaultKey] || ''
-
-  if (!rawImg) {
-    return fallbackImg
-  }
+  const defaultKey = '../assets/images_productos/imac.jpg'
+  const fallbackImg =
+    assetModules[defaultKey] ||
+    Object.values(assetModules)[0] ||
+    ''
 
   if (rawImg.startsWith('http://') || rawImg.startsWith('https://')) {
     return rawImg
   }
 
-  const imageName = rawImg.split('/').pop().trim()
+  if (rawImg) {
+    const imageName = rawImg.split('/').pop().trim()
+    let folder = 'images_productos'
+    if (categoriaId === 3) folder = 'impresoras'
+    else if (categoriaId === 2) folder = 'PC'
+    else if (categoriaId === 4) folder = 'Accesorios'
 
-  let folder = 'images_productos'
-  if (categoriaId === 3) folder = 'impresoras'
-  else if (categoriaId === 2) folder = 'PC'
-  else if (categoriaId === 4) folder = 'Accesorios'
+    const exactKey = `../assets/${folder}/${imageName}`
+    if (assetModules[exactKey]) {
+      return assetModules[exactKey]
+    }
 
-  const exactKey = `../assets/${folder}/${imageName}`
-  if (assetModules[exactKey]) {
-    return assetModules[exactKey]
+    const byName = buscarAssetPorNombre(imageName)
+    if (byName) return byName
   }
 
-  const lowerTarget = imageName.toLowerCase()
-  const matchKey = Object.keys(assetModules).find((key) =>
-    key.toLowerCase().endsWith(`/${lowerTarget}`)
-  )
+  const texto = `${product?.nombre || ''} ${product?.modelo || ''}`.toLowerCase()
+  if (texto.includes('alien')) return buscarAssetPorNombre('ALIEN.jpeg') || fallbackImg
+  if (texto.includes('vivobook')) return buscarAssetPorNombre('ASUSVIVOBOOK.jpeg') || fallbackImg
+  if (texto.includes('tuf') || texto.includes('gaming') || texto.includes('asus')) {
+    return buscarAssetPorNombre('ASUSGAMING.jpeg') || fallbackImg
+  }
+  if (texto.includes('pavilion') || texto.includes('hp')) {
+    return buscarAssetPorNombre('HPPAVILION.jpeg') || fallbackImg
+  }
+  if (texto.includes('ipad')) return buscarAssetPorNombre('IPAD.jpeg') || fallbackImg
+  if (texto.includes('lenovo') || texto.includes('ideapad')) {
+    return buscarAssetPorNombre('LENOVOIDEAPAD.jpeg') || fallbackImg
+  }
+  if (texto.includes('imac') || texto.includes('macbook')) {
+    return buscarAssetPorNombre('imac.jpg') || fallbackImg
+  }
 
-  return matchKey ? assetModules[matchKey] : fallbackImg
+  return fallbackImg
 }
 
 const productosFormateados = computed(() => {

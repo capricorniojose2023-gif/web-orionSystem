@@ -135,13 +135,37 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import '../styles/products.css'
 
+// Imports estáticos (garantizan que Vite/Vercel empaquete estas imágenes)
+import alienImg from '../assets/images_productos/ALIEN.jpeg'
+import asusGamingImg from '../assets/images_productos/ASUSGAMING.jpeg'
+import asusVivobookImg from '../assets/images_productos/ASUSVIVOBOOK.jpeg'
+import hpPavilionImg from '../assets/images_productos/HPPAVILION.jpeg'
+import imacImg from '../assets/images_productos/imac.jpg'
+import ipadImg from '../assets/images_productos/IPAD.jpeg'
+import lenovoIdeapadImg from '../assets/images_productos/LENOVOIDEAPAD.jpeg'
+import dellFallbackImg from '../assets/images_productos/Laptop Dell.jpg'
+
 const API_URL = import.meta.env.VITE_API_URL || 'https://orionsystem-backend.onrender.com/api'
 const router = useRouter()
 
-const assetModules = import.meta.glob(
-  '../assets/{PC,impresoras,Accesorios,images_productos,images}/*',
-  { eager: true, import: 'default' }
-)
+// Respaldo para el resto de carpetas/archivos existentes
+const legacyModules = {
+  ...import.meta.glob('../assets/images_productos/*', { eager: true, import: 'default' }),
+  ...import.meta.glob('../assets/impresoras/*', { eager: true, import: 'default' }),
+  ...import.meta.glob('../assets/PC/*', { eager: true, import: 'default' }),
+  ...import.meta.glob('../assets/Accesorios/*', { eager: true, import: 'default' }),
+}
+
+const MAPA_IMAGENES_NUEVAS = {
+  'alien.jpeg': alienImg,
+  'asusgaming.jpeg': asusGamingImg,
+  'asusvivobook.jpeg': asusVivobookImg,
+  'hppavilion.jpeg': hpPavilionImg,
+  'imac.jpg': imacImg,
+  'ipad.jpeg': ipadImg,
+  'lenovoideapad.jpeg': lenovoIdeapadImg,
+  'laptop dell.jpg': dellFallbackImg,
+}
 
 const selectedCategory = ref('laptops')
 const products = ref([])
@@ -187,66 +211,42 @@ const obtenerCategoria = (id_categoria) => {
   return categorias[id_categoria] || 'otros'
 }
 
-const buscarAssetPorNombre = (fileName) => {
+const buscarEnLegacy = (fileName) => {
   if (!fileName) return ''
   const target = fileName.trim().toLowerCase()
-  const matchKey = Object.keys(assetModules).find((key) =>
-    key.toLowerCase().endsWith(`/${target}`)
-  )
-  return matchKey ? assetModules[matchKey] : ''
+  const key = Object.keys(legacyModules).find((k) => k.toLowerCase().endsWith(`/${target}`))
+  return key ? legacyModules[key] : ''
 }
 
 // =====================================================
-// IMAGEN DINÁMICA CON VITE SEGÚN SU CARPETA REAL
+// IMAGEN DINÁMICA CON IMPORTS ESTÁTICOS + LEGACY
 // =====================================================
 const obtenerImagen = (product) => {
   const rawImg = product?.imagen ? String(product.imagen).trim() : ''
-  const categoriaId = Number(product?.id_categoria)
-
-  const defaultKey = '../assets/images_productos/imac.jpg'
-  const fallbackImg =
-    assetModules[defaultKey] ||
-    Object.values(assetModules)[0] ||
-    ''
 
   if (rawImg.startsWith('http://') || rawImg.startsWith('https://')) {
     return rawImg
   }
 
   if (rawImg) {
-    const imageName = rawImg.split('/').pop().trim()
-    let folder = 'images_productos'
-    if (categoriaId === 3) folder = 'impresoras'
-    else if (categoriaId === 2) folder = 'PC'
-    else if (categoriaId === 4) folder = 'Accesorios'
-
-    const exactKey = `../assets/${folder}/${imageName}`
-    if (assetModules[exactKey]) {
-      return assetModules[exactKey]
+    const fileName = rawImg.split('/').pop().trim().toLowerCase()
+    if (MAPA_IMAGENES_NUEVAS[fileName]) {
+      return MAPA_IMAGENES_NUEVAS[fileName]
     }
-
-    const byName = buscarAssetPorNombre(imageName)
-    if (byName) return byName
+    const legacyMatch = buscarEnLegacy(fileName)
+    if (legacyMatch) return legacyMatch
   }
 
   const texto = `${product?.nombre || ''} ${product?.modelo || ''}`.toLowerCase()
-  if (texto.includes('alien')) return buscarAssetPorNombre('ALIEN.jpeg') || fallbackImg
-  if (texto.includes('vivobook')) return buscarAssetPorNombre('ASUSVIVOBOOK.jpeg') || fallbackImg
-  if (texto.includes('tuf') || texto.includes('gaming') || texto.includes('asus')) {
-    return buscarAssetPorNombre('ASUSGAMING.jpeg') || fallbackImg
-  }
-  if (texto.includes('pavilion') || texto.includes('hp')) {
-    return buscarAssetPorNombre('HPPAVILION.jpeg') || fallbackImg
-  }
-  if (texto.includes('ipad')) return buscarAssetPorNombre('IPAD.jpeg') || fallbackImg
-  if (texto.includes('lenovo') || texto.includes('ideapad')) {
-    return buscarAssetPorNombre('LENOVOIDEAPAD.jpeg') || fallbackImg
-  }
-  if (texto.includes('imac') || texto.includes('macbook')) {
-    return buscarAssetPorNombre('imac.jpg') || fallbackImg
-  }
+  if (texto.includes('alien')) return alienImg
+  if (texto.includes('vivobook')) return asusVivobookImg
+  if (texto.includes('tuf') || texto.includes('gaming') || texto.includes('asus')) return asusGamingImg
+  if (texto.includes('pavilion') || texto.includes('hp')) return hpPavilionImg
+  if (texto.includes('ipad')) return ipadImg
+  if (texto.includes('lenovo') && texto.includes('ideapad')) return lenovoIdeapadImg
+  if (texto.includes('imac')) return imacImg
 
-  return fallbackImg
+  return dellFallbackImg
 }
 
 const productosFormateados = computed(() => {

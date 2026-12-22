@@ -40,12 +40,12 @@
         </nav>
 
         <a
-          href="https://wa.me/"
+          :href="whatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="whatsapp-button"
         >
-          ☎ WHATSAPP 
+          ☎ WHATSAPP
         </a>
       </aside>
 
@@ -60,10 +60,10 @@
 
           <!-- IMAGEN DINÁMICA -->
           <div class="maintenance-image">
-            <img 
-              :src="currentImage" 
-              :alt="'Servicio especializado para ' + selectedService" 
-              class="service-img" 
+            <img
+              :src="currentImage"
+              :alt="'Servicio especializado para ' + selectedService"
+              class="service-img"
             />
           </div>
 
@@ -94,7 +94,7 @@
             </p>
 
             <router-link
-              to="/agendar-cita"
+              :to="{ path: '/agendar-cita', query: { servicio: selectedService } }"
               class="maintenance-button"
             >
               📅 AGENDAR CITA PARA MANTENIMIENTO
@@ -117,15 +117,26 @@ import impresorasImg from '../assets/images_servicios/Reparacionimpresoras.jpg'
 
 const selectedService = ref('laptops')
 
-// Objeto que mapea cada categoría con la ruta de su respectiva imagen
+const serviceLabels = {
+  laptops: 'Laptops',
+  pc: 'PC',
+  impresoras: 'Impresoras'
+}
+
 const serviceImages = {
   laptops: laptopImg,
   pc: pcImg,
   impresoras: impresorasImg
 }
 
-// Propiedad computada que cambia la imagen según la categoría seleccionada
 const currentImage = computed(() => {
   return serviceImages[selectedService.value]
+})
+
+const whatsappUrl = computed(() => {
+  const phone = '51953917816'
+  const label = serviceLabels[selectedService.value] || 'mantenimiento'
+  const text = `Hola ORION SYSTEM, quisiera consultar por el servicio de mantenimiento para ${label}.`
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 })
 </script>
